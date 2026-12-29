@@ -1,0 +1,118 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luyện 30 bài Quy hoạch động</title>
+<meta name="claude:search" content="Trang luyện 30 bài quy hoạch động từ cơ bản đến nâng cao, có gợi ý giải. Viết mã Python và chấm ngay trên trang, hoặc dán kết quả C++ để chấm.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Be+Vietnam+Pro:wght@400;600;800&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f3f4fd;--card:#fff;--ink:#1d1b45;--soft:#eeefff;--line:#dcdef5;--c:#0f766e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f0d2a;--card:#1a1842;--ink:#ecebff;--soft:#25235a;--line:#34317a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f0d2a;--card:#1a1842;--ink:#ecebff;--soft:#25235a;--line:#34317a}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+header{background:linear-gradient(#1c1759,#4b2f9e);color:#fff;padding:32px 16px 0}header>div,main{max-width:1180px;margin:auto}
+h1,h2{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.25}h1{margin:0;font-size:clamp(2rem,6vw,3.4rem)}h2{margin:0 0 8px;font-size:1.7rem}
+#tong{color:#ffd66b;font-weight:600}.sc{overflow-x:auto;margin-top:12px}
+#ds{display:flex;align-items:flex-end;gap:3px;min-width:660px;height:190px;padding-top:6px}
+#ds button{flex:1;height:var(--h);padding:5px 0 0;display:flex;justify-content:center;align-items:flex-start;border:0;border-radius:7px 7px 0 0;background:var(--k);color:#fff;font-size:.75rem;transition:filter .15s}
+#ds button:hover{filter:brightness(1.3)}#ds .ok{background:#ffd66b;color:#2a1c00}
+#ds [aria-current=true]{box-shadow:inset 0 0 0 3px #fff;outline:0}
+.lv{display:flex;flex-wrap:wrap;gap:4px 18px;padding:10px 0 12px;font-size:.85rem}.lv span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--k)}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;padding:22px 16px 32px}
+article,section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}article{border-top:8px solid var(--c)}
+button{font:600 .9rem "Be Vietnam Pro",system-ui,sans-serif;border:1px solid var(--line);border-radius:999px;padding:9px 18px;background:var(--card);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.5}:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}#go{background:var(--c);color:#fff;border-color:var(--c);padding-inline:30px}
+.r{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#d{white-space:pre-line}
+details{background:var(--soft);border-radius:12px;padding:10px 14px}summary{cursor:pointer;font-weight:600}
+pre,textarea{font:14px/1.6 "JetBrains Mono",monospace;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;margin:4px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);color:var(--ink)}
+#code{min-height:340px;background:#131032;color:#f0efff;border-color:#34317a}
+@media(max-width:850px){main{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><header><div><h1>Leo tháp Quy hoạch động</h1><div id="tong"></div><div class="sc"><div id="ds"></div></div>
+<div class="lv"><span style="--k:#0f9f8f">Cơ bản</span><span style="--k:#3b72f0">Trung bình</span><span style="--k:#a14fd0">Khá khó</span><span style="--k:#e0456b">Nâng cao</span><span style="--k:#ffd66b">Đã chinh phục</span></div></div></header>
+<main><article><h2 id="h"></h2><p id="d"></p><details id="gy"><summary>Xem gợi ý giải</summary><p id="g"></p></details>
+<p>Dữ liệu vào mẫu</p><pre id="si"></pre><div>Kết quả mẫu</div><pre id="so"></pre></article>
+<section><div class="r"><button id="py">Python</button><button id="cpp">C++</button></div>
+<textarea id="code" spellcheck="false" aria-label="Bài làm"></textarea><div id="tay"></div>
+<div class="r"><button id="go">Chấm bài</button><button id="try">Chạy thử</button><button id="next">Bài tiếp theo</button></div><pre id="res" aria-live="polite" hidden></pre></section></main>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script>
+let seed=1;const r=(a,b)=>a+Math.floor((seed=seed*48271%2147483647)/2147483647*(b-a+1));
+const I=n=>Array.from({length:n},(_,i)=>i),A=(n,a,b)=>I(n).map(()=>r(a,b)),J=a=>a.join(" "),max=Math.max,min=Math.min;
+const N=s=>s.trim().split(/\s+/).map(Number),L=s=>s.trim().split("\n"),T=s=>N(s).slice(1),W=(n,c="abc")=>I(n).map(()=>c[r(0,c.length-1)]).join("");
+const arr=(a,b,n=r(6,12))=>n+"\n"+J(A(n,a,b)),yn=x=>x?"YES":"NO";
+const grid=(a,b)=>{const m=r(3,5),n=r(3,6);return m+" "+n+"\n"+I(m).map(()=>J(A(n,a,b))).join("\n")};
+const coin=()=>"3 "+r(6,30)+"\n"+J([1,r(3,4),r(5,9)]),bag=()=>{const n=r(4,8);return n+" "+r(8,25)+"\n"+I(n).map(()=>r(1,8)+" "+r(1,20)).join("\n")};
+const two=()=>W(r(4,9))+"\n"+W(r(3,8));
+const tree=(a,b)=>{const n=r(5,10);return n+"\n"+J(A(n,a,b))+"\n"+J(I(n-1).map(i=>r(1,i+1)))};
+const sq=(a,b,z)=>{const n=r(4,6);return n+"\n"+I(n).map(i=>J(I(n).map(j=>z&&i==j?0:r(a,b)))).join("\n")};
+const mat=s=>{const x=N(s),n=x[0];return I(n).map(i=>x.slice(1+i*n,1+i*n+n))};
+function lcs(a,b){const d=Array(b.length+1).fill(0);for(const c of a){let p=0;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=c==b[j-1]?p+1:max(d[j],d[j-1]);p=t}}return d[b.length]}
+function memo(f){const m={};const g=(...a)=>m[a]??=f(g,...a);return g}
+function coins(s,count){const[,S,...c]=N(s),d=Array(S+1).fill(count?0:1e9);d[0]=count?1:0;for(const v of c)for(let x=v;x<=S;x++)d[x]=count?d[x]+d[x-v]:min(d[x],d[x-v]+1);return count?d[S]:d[S]<1e9?d[S]:-1}
+function knap(s,many){const[n,C,...x]=N(s),d=Array(C+1).fill(0);for(let i=0;i<n;i++){const w=x[2*i],v=x[2*i+1];for(let k=0;k<=C-w;k++){const c=many?k+w:C-k;d[c]=max(d[c],d[c-w]+v)}}return d[C]}
+function stock(p,K){let h=Array(K+1).fill(-1e9),c=Array(K+1).fill(0);for(const x of p)for(let j=1;j<=K;j++){h[j]=max(h[j],c[j-1]-x);c[j]=max(c[j],h[j]+x)}return c[K]}
+function onTree(s){const x=N(s),n=x[0],w=x.slice(1,n+1),p=x.slice(n+1);const t=w.map(v=>[v,0]),g=[...w];let best=-1e9;const top=w.map(()=>[0,0]);
+for(let u=n-1;u>=0;u--){g[u]=w[u]+top[u][0];best=max(best,g[u]+top[u][1]);if(u){const q=p[u-1]-1;t[q][0]+=t[u][1];t[q][1]+=max(...t[u]);const a=[...top[q],max(0,g[u])].sort((a,b)=>b-a);top[q]=a.slice(0,2)}}return[max(...t[0]),best]}
+const M="\nDòng 1: n. Dòng 2: n số nguyên.",BAG="\nDòng 1: n W. n dòng sau: khối lượng và giá trị từng vật.",TR="\nDòng 1: n. Dòng 2: trọng số n đỉnh. Dòng 3: cha của các đỉnh 2..n (đỉnh 1 là gốc, cha có số nhỏ hơn con).",CO="\nDòng 1: k S. Dòng 2: k mệnh giá.";
+// [tên, đề, gợi ý, dữ liệu mẫu, sinh dữ liệu, lời giải]
+const P=[
+["Leo cầu thang","Trước mặt bạn là cầu thang n bậc dẫn lên đỉnh tháp tri thức. Mỗi nhịp chân, bạn chỉ được bước 1 hoặc 2 bậc.\n\nYêu cầu: Có bao nhiêu cách khác nhau để lên tới đỉnh?\nMột dòng: n.","dp[i] = dp[i-1] + dp[i-2], dp[0] = dp[1] = 1.","4",()=>""+r(5,30),s=>{let a=1,b=1;for(let i=1;i<+s;i++)[a,b]=[b,a+b];return b}],
+["Leo thang ít tốn nhất","Ngọn tháp nay thu phí: muốn rời bậc i, bạn phải trả cost[i] đồng, rồi bước 1 hoặc 2 bậc. Được xuất phát ở bậc đầu hoặc bậc thứ hai.\n\nYêu cầu: Tìm số tiền ít nhất để vượt qua đỉnh."+M,"dp[i] = min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2]).","3\n10 15 20",()=>arr(1,50),s=>{let a=0,b=0;const c=T(s);for(let i=2;i<=c.length;i++)[a,b]=[b,min(b+c[i-1],a+c[i-2])];return b}],
+["Tên trộm và dãy nhà","Đêm khuya, tên trộm đứng trước một dãy nhà. Đụng vào hai nhà sát vách là chuông báo động réo vang.\n\nYêu cầu: Tìm số tiền lớn nhất hắn lấy được mà không chọn hai nhà kề nhau."+M,"dp[i] = max(dp[i-1], dp[i-2] + a[i]).","5\n2 7 9 3 1",()=>arr(1,99),s=>{let a=0,b=0;for(const x of T(s))[a,b]=[b,max(b,a+x)];return b}],
+["Đoạn con tổng lớn nhất","Nhật ký lãi lỗ của một cửa hàng có ngày rực rỡ, có ngày ảm đạm. Chủ tiệm muốn tìm lại “thời hoàng kim”.\n\nYêu cầu: Tìm tổng lớn nhất của một đoạn ngày liên tiếp (ít nhất một ngày)."+M,"dp[i] = max(a[i], dp[i-1] + a[i]), đáp án là max(dp).","9\n-2 1 -3 4 -1 2 1 -5 4",()=>arr(-20,20),s=>{let c=0,b=-1e9;for(const x of T(s)){c=max(x,c+x);b=max(b,c)}return b}],
+["Đếm đường đi","Chú robot giao hàng đứng ở góc trên trái của khu phố m×n và chỉ biết đi sang phải hoặc đi xuống.\n\nYêu cầu: Đếm số lộ trình đưa chú tới góc dưới phải.\nMột dòng: m n.","dp[j] += dp[j-1] theo từng hàng.","3 7",()=>r(2,9)+" "+r(2,9),s=>{const[m,n]=N(s),d=Array(n).fill(1);for(let i=1;i<m;i++)for(let j=1;j<n;j++)d[j]+=d[j-1];return d[n-1]}],
+["Đường đi tổng nhỏ nhất","Khu phố giờ kẹt xe: mỗi ô là một số phút phải chờ. Robot vẫn chỉ đi phải hoặc xuống, từ góc trên trái tới góc dưới phải.\n\nYêu cầu: Tìm tổng thời gian nhỏ nhất, tính cả ô đầu và ô cuối.\nDòng 1: m n. m dòng sau: lưới số.","dp[i][j] = g[i][j] + min(trên, trái).","3 3\n1 3 1\n1 5 1\n4 2 1",()=>grid(0,9),s=>{const[m,n,...g]=N(s),d=Array(n).fill(1e9);d[0]=0;for(let i=0;i<m;i++)for(let j=0;j<n;j++)d[j]=g[i*n+j]+min(d[j],j?d[j-1]:1e9);return d[n-1]}],
+["Đổi tiền ít đồng nhất","Cô thu ngân muốn trả lại đúng S đồng mà túi khách nhẹ nhất có thể. Mỗi mệnh giá có vô số đồng.\n\nYêu cầu: Tìm số đồng ít nhất; nếu không thể trả đúng, in -1."+CO,"dp[x] = min(dp[x-c] + 1), dp[0] = 0.","3 6\n1 3 4",coin,s=>coins(s)],
+["Đếm cách đổi tiền","Vẫn quầy thu ngân ấy, nhưng lần này cô tò mò: có bao nhiêu “công thức” trả đúng S đồng?\n\nYêu cầu: Đếm số tổ hợp đồng xu, không phân biệt thứ tự."+CO,"Duyệt đồng xu ở vòng ngoài: dp[x] += dp[x-c].","3 5\n1 2 5",coin,s=>coins(s,1)],
+["Cái túi 0/1","Bạn lạc vào hang kho báu với chiếc túi chỉ chịu được khối lượng W. Mỗi báu vật là độc nhất, lấy hoặc bỏ.\n\nYêu cầu: Tìm tổng giá trị lớn nhất mang về được."+BAG,"Duyệt c giảm dần: dp[c] = max(dp[c], dp[c-w] + v).","4 7\n1 1\n3 4\n4 5\n5 7",bag,s=>knap(s)],
+["Chia hai phần bằng tổng","Hai anh em thừa kế một bộ đồng tiền cổ và giao kèo: chia thật công bằng, không cắt đôi đồng nào.\n\nYêu cầu: Có chia được thành hai phần tổng bằng nhau không? In YES hoặc NO."+M,"Tìm tập con có tổng bằng nửa tổng.","4\n1 5 11 5",()=>{if(r(0,1))return arr(1,12,r(4,9));const x=A(r(2,4),1,12);return 2*x.length+"\n"+J([...x,...[...x].reverse()])},s=>{const a=T(s),S=a.reduce((x,y)=>x+y);let q=new Set([0]);for(const x of a)q=new Set([...q,...[...q].map(y=>x+y)]);return yn(q.has(S/2))}],
+["Cái túi không giới hạn","Kho báu hóa phép: mỗi loại báu vật giờ xuất hiện vô hạn, nhưng chiếc túi vẫn chỉ chịu được W.\n\nYêu cầu: Tìm tổng giá trị lớn nhất, mỗi loại được lấy nhiều lần."+BAG,"Duyệt c tăng dần.","2 7\n2 3\n3 5",bag,s=>knap(s,1)],
+["Dãy con tăng dài nhất","Một nhà leo núi ghi lại độ cao các trạm dọc đường. Anh muốn chọn ra hành trình “chỉ có đi lên”, được phép bỏ qua trạm nhưng không đảo thứ tự.\n\nYêu cầu: Tìm độ dài dãy con tăng ngặt dài nhất."+M,"O(n²) hoặc tìm kiếm nhị phân O(n log n).","8\n10 9 2 5 3 7 101 18",()=>arr(1,50),s=>{const d=[];for(const x of T(s)){let i=d.findIndex(y=>y>=x);d[i<0?d.length:i]=x}return d.length}],
+["Dãy con chung dài nhất","Hai đoạn mã di truyền cất giấu dấu vết của một tổ tiên chung.\n\nYêu cầu: Tìm độ dài dãy con chung dài nhất (giữ thứ tự, không cần liền nhau).\nHai dòng, mỗi dòng một xâu.","Bằng nhau: dp[i-1][j-1]+1, khác: max(trên, trái).","abcde\nace",two,s=>lcs(...L(s))],
+["Khoảng cách chỉnh sửa","Bàn phím lỡ tay biến từ bạn muốn gõ thành một từ khác. Mỗi phép sửa là chèn, xóa hoặc thay đúng một kí tự.\n\nYêu cầu: Tìm số phép sửa ít nhất để biến xâu A thành xâu B.\nHai dòng: A, B.","1 + min(xoá, chèn, thay) khi hai kí tự cuối khác nhau.","horse\nros",two,s=>{const[a,b]=L(s);return memo((f,i,j)=>!i||!j?i+j:a[i-1]==b[j-1]?f(i-1,j-1):1+min(f(i-1,j),f(i,j-1),f(i-1,j-1)))(a.length,b.length)}],
+["Dãy con đối xứng dài nhất","Nhà khảo cổ tin rằng trong dòng chữ cổ ẩn một thông điệp đọc xuôi hay ngược đều như nhau.\n\nYêu cầu: Tìm độ dài dãy con đối xứng dài nhất (được bỏ bớt kí tự).\nMột dòng: xâu.","DP trên đoạn, hoặc LCS của s và s đảo ngược.","bbbab",()=>W(r(5,12)),s=>lcs(s.trim(),[...s.trim()].reverse().join(""))],
+["Tách từ","Một bức điện bị mất hết dấu cách. Trong tay bạn chỉ có cuốn từ điển, mỗi từ được dùng nhiều lần.\n\nYêu cầu: Xâu s có tách được hoàn toàn thành các từ trong từ điển không? In YES hoặc NO.\nDòng 1: s. Dòng 2: k. k dòng sau: các từ.","dp[i] đúng nếu có j với dp[j] đúng và s[j..i-1] là một từ.","leetcode\n2\nleet\ncode",()=>{const w=["ab",W(2,"ab"),W(3,"ab")];return(r(0,1)?I(r(2,4)).map(()=>w[r(0,2)]).join(""):W(r(4,10),"ab"))+"\n3\n"+w.join("\n")},s=>{const[x,,...w]=L(s),d=[true];for(let i=1;i<=x.length;i++)d[i]=w.some(t=>t.length<=i&&d[i-t.length]&&x.slice(i-t.length,i)==t);return yn(d[x.length])}],
+["Hình vuông toàn 1","Trên bản đồ đất đai, ô 1 là đất tốt, ô 0 là sỏi đá. Bạn muốn dựng một nông trại hình vuông toàn đất tốt.\n\nYêu cầu: Tìm diện tích lớn nhất có thể.\nDòng 1: m n. m dòng sau: các số 0/1 cách nhau dấu cách.","dp = 1 + min(trên, trái, chéo).","4 5\n1 0 1 0 0\n1 0 1 1 1\n1 1 1 1 1\n1 0 0 1 0",()=>grid(0,1),s=>{const[m,n,...g]=N(s),d=[];let b=0;g.forEach((v,k)=>{d[k]=v?1+(k>=n&&k%n?min(d[k-1],d[k-n],d[k-n-1]):0):0;b=max(b,d[k])});return b*b}],
+["Cổ phiếu có ngày nghỉ","Bạn là nhà đầu tư biết trước giá cổ phiếu từng ngày. Chỉ được giữ tối đa một cổ phiếu, và bán xong phải nghỉ một ngày.\n\nYêu cầu: Tìm tiền lãi lớn nhất."+M,"Ba trạng thái: đang giữ, vừa bán, đang nghỉ.","5\n1 2 3 0 2",()=>arr(0,30),s=>{let h=-1e9,d=0,n=0;for(const p of T(s))[h,d,n]=[max(h,n-p),h+p,max(n,d)];return max(d,n)}],
+["Tối đa k giao dịch","Sàn giao dịch siết luật: bạn chỉ được mua rồi bán tối đa k lần, mỗi lúc giữ không quá một cổ phiếu.\n\nYêu cầu: Tìm tiền lãi lớn nhất.\nDòng 1: n k. Dòng 2: giá n ngày.","hold[j] dùng cash[j-1], cash[j] dùng hold[j].","6 2\n3 2 6 5 0 3",()=>{const n=r(6,12);return n+" "+r(1,3)+"\n"+J(A(n,0,30))},s=>{const[,k,...p]=N(s);return stock(p,k)}],
+["Nhân chuỗi ma trận","Siêu máy tính phải nhân một chuỗi ma trận. Kết quả không đổi, nhưng đặt ngoặc khéo có thể tiết kiệm vô số phép tính. Ma trận thứ i có kích thước d(i-1) × d(i).\n\nYêu cầu: Tìm số phép nhân vô hướng ít nhất.\nDòng 1: số kích thước n. Dòng 2: n kích thước.","dp[i][j] = min theo điểm chia k.","4\n10 30 5 60",()=>arr(2,40,r(4,8)),s=>{const d=T(s);return memo((f,i,j)=>j-i<2?0:min(...I(j-i-1).map(t=>{const k=i+1+t;return f(i,k)+f(k,j)+d[i]*d[k]*d[j]})))(0,d.length-1)}],
+["Nổ bóng bay","Lễ hội bắt đầu với một hàng bóng ghi số. Làm nổ một quả, bạn được điểm bằng tích của nó với hai quả đang kề hai bên (ngoài biên tính là 1).\n\nYêu cầu: Tìm tổng điểm lớn nhất khi nổ hết bóng."+M,"Chọn bóng nổ cuối cùng trong khoảng.","4\n3 1 5 8",()=>arr(1,9,r(4,8)),s=>{const a=[1,...T(s),1];return memo((f,l,h)=>max(0,...I(h-l-1).map(t=>{const k=l+1+t;return f(l,k)+f(k,h)+a[l]*a[k]*a[h]})))(0,a.length-1)}],
+["Cắt xâu đối xứng","Người thợ kim hoàn muốn cắt một chuỗi hạt chữ cái thành các đoạn, đoạn nào cũng đối xứng.\n\nYêu cầu: Tìm số nhát cắt ít nhất.\nMột dòng: xâu.","cut[i] = min(cut[j-1]+1) với s[j..i] đối xứng.","aab",()=>W(r(5,12),"ab"),s=>{s=s.trim();const d=[-1];for(let i=1;i<=s.length;i++)d[i]=min(...I(i).filter(j=>{const t=s.slice(j,i);return t==[...t].reverse().join("")}).map(j=>d[j]+1));return d[s.length]}],
+["Bữa tiệc trên cây","Công ty mở tiệc, nhưng không ai vui nổi nếu ngồi cạnh sếp trực tiếp. Mỗi người mang theo một “điểm vui”.\n\nYêu cầu: Chọn khách mời để tổng điểm vui lớn nhất, không mời đồng thời cha và con trên cây."+TR,"take[u] = w[u] + Σskip, skip[u] = Σmax(take, skip).","4\n5 2 2 2\n1 1 1",()=>tree(1,20),s=>onTree(s)[0]],
+["Đường đi lớn nhất trên cây","Vương quốc có các thành nối nhau thành hình cây; mỗi thành cho vàng hoặc đòi thuế (số âm). Đoàn lữ hành đi một đường không lặp thành.\n\nYêu cầu: Tìm tổng lớn nhất của một đường đi qua ít nhất một thành."+TR,"Ở mỗi đỉnh ghép hai nhánh con dương tốt nhất.","5\n-10 9 20 15 7\n1 1 3 3",()=>tree(-15,20),s=>onTree(s)[1]],
+["Người du lịch","Người giao hàng rời thành phố 1, phải ghé mọi thành phố còn lại đúng một lần rồi trở về nhà.\n\nYêu cầu: Tìm chi phí hành trình nhỏ nhất.\nDòng 1: n. n dòng sau: ma trận chi phí.","dp[mask][i], O(2ⁿ·n²).","4\n0 10 15 20\n10 0 35 25\n15 35 0 30\n20 25 30 0",()=>sq(1,50,1),s=>{const c=mat(s),n=c.length;return memo((f,m,i)=>m==(1<<n)-1?c[i][0]:min(...I(n).filter(j=>!(m>>j&1)).map(j=>c[i][j]+f(m|1<<j,j))))(1,0)}],
+["Phân công công việc","Dự án có n việc và n người, mỗi người thạo một kiểu. Người quản lí cần một bảng phân công hoàn hảo, mỗi người đúng một việc.\n\nYêu cầu: Tìm tổng chi phí nhỏ nhất.\nDòng 1: n. n dòng sau: chi phí người i làm việc j.","dp[mask], người thứ i = số bit 1 của mask.","3\n9 2 7\n6 4 3\n5 8 1",()=>sq(1,30),s=>{const c=mat(s),n=c.length;return memo((f,i,m)=>i==n?0:min(...I(n).filter(j=>!(m>>j&1)).map(j=>c[i][j]+f(i+1,m|1<<j))))(0,0)}],
+["Đếm theo tổng chữ số","Trong thế giới mật mã, một số là “may mắn” nếu tổng các chữ số của nó chia hết cho k.\n\nYêu cầu: Đếm số may mắn trong đoạn từ 1 đến N.\nMột dòng: N k.","Digit DP: (vị trí, tổng mod k, tight).","20 5",()=>r(100,5000)+" "+r(2,9),s=>{const[n,k]=N(s);return I(n).filter(i=>[...""+(i+1)].reduce((a,b)=>a+ +b,0)%k==0).length}],
+["Thả trứng","Bạn có k quả trứng pha lê và tòa nhà n tầng. Tồn tại một tầng ngưỡng: thả cao hơn nó thì trứng vỡ, từ nó trở xuống thì không (ngưỡng có thể là 0).\n\nYêu cầu: Cần ít nhất bao nhiêu lần thả để chắc chắn tìm ra ngưỡng trong trường hợp xấu nhất?\nMột dòng: k n.","f[m][e] = f[m-1][e-1] + f[m-1][e] + 1.","2 100",()=>r(1,4)+" "+r(10,300),s=>{const[k,n]=N(s),f=Array(k+1).fill(0);let m=0;while(f[k]<n){m++;for(let e=k;e;e--)f[e]+=f[e-1]+1}return m}],
+["Ếch nhảy (CHT)","Chú ếch muốn qua suối trên những tảng đá cao dần. Nhảy từ đá j tới bất kì đá i phía trước tốn (h[i] − h[j])² + C sức lực.\n\nYêu cầu: Tìm tổng sức lực ít nhất để đi từ đá đầu tới đá cuối.\nDòng 1: n C. Dòng 2: h tăng ngặt.","Convex Hull Trick với deque, O(n).","5 6\n1 2 3 4 5",()=>{const n=r(5,10);let h=0;return n+" "+r(1,40)+"\n"+J(I(n).map(()=>h+=r(1,6)))},s=>{const[,C,...h]=N(s),d=[0];for(let i=1;i<h.length;i++)d[i]=min(...I(i).map(j=>d[j]+(h[i]-h[j])**2+C));return d.at(-1)}],
+["Lát domino","Người thợ lát sân m×n chỉ có những viên gạch domino 1×2, được phép xoay.\n\nYêu cầu: Đếm số cách lát kín sân, không chồng và không chừa ô nào.\nMột dòng: m n.","Broken profile, O(n·m·2^m).","3 4",()=>r(2,6)+" "+r(2,8),s=>{const[m,n]=N(s);let d={0:1};for(let k=0;k<m*n;k++){const e={},y=k%m;for(const q in d){const x=+q,add=z=>e[z]=(e[z]||0)+d[q];if(x>>y&1)add(x^1<<y);else{add(x|1<<y);if(y+1<m&&!(x>>y+1&1))add(x|2<<y)}}d=e}return d[0]||0}]];
+const LV=[[0,"Cơ bản","#0f766e"],[8,"Trung bình","#1d4ed8"],[18,"Khá khó","#7e3aa8"],[24,"Nâng cao","#b4234d"]];
+let e=0,St={diem:{},code:{},lang:"py"};try{St=JSON.parse(localStorage.qhd30)||St}catch(x){}
+const save=()=>{try{localStorage.qhd30=JSON.stringify(St)}catch(x){}},$=i=>document.getElementById(i),ck=()=>St.lang+e;
+const tests=()=>[P[e][3],...I(5).map(t=>{seed=(e*97+t*31+7)*7919;r(0,1);r(0,1);return P[e][4]()})];
+function show(){const p=P[e],lv=LV.findLast(l=>e>=l[0]),C=St.lang=="cpp";document.body.style.setProperty("--c",lv[2]);
+$("ds").innerHTML=P.map((x,i)=>{const k=["#0f9f8f","#3b72f0","#a14fd0","#e0456b"][LV.filter(l=>i>=l[0]).length-1];return `<button data-i="${i}" title="${x[0]}" aria-label="Bài ${i+1}: ${x[0]}" class="${St.diem[i]==10?"ok":""}" style="--k:${k};--h:${34+i*5}px" aria-current="${i==e}">${i+1}</button>`}).join("");
+$("tong").textContent=`Từ cơ bản đến nâng cao. Em đã hoàn thành ${P.filter((_,i)=>St.diem[i]==10).length}/30 bài.`;
+$("h").textContent=`Bài ${e+1}: ${p[0]} (${St.diem[e]||0}/10 điểm)`;$("d").textContent=p[1];$("g").textContent=p[2];$("si").textContent=p[3];$("so").textContent=p[5](p[3]);
+$("code").value=St.code[ck()]||"";$("code").placeholder=C?"// Viết chương trình C++ ở đây":"# Viết chương trình Python ở đây";
+$("py").setAttribute("aria-pressed",!C);$("cpp").setAttribute("aria-pressed",C);$("try").hidden=C;
+$("tay").innerHTML=C?"<p>Chạy mã C++ trên máy với từng bộ dữ liệu, dán kết quả vào ô rồi bấm Chấm bài.</p>"+tests().map((_,i)=>`Test ${i+1}<pre></pre><textarea aria-label="Kết quả test ${i+1}"></textarea>`).join(""):"";
+if(C){const t=tests();$("tay").querySelectorAll("pre").forEach((x,i)=>x.textContent=t[i])}$("res").hidden=true}
+async function run(code,input){let out="";const lines=input.split("\n");
+Sk.configure({__future__:Sk.python3,output:v=>out+=v,inputfunTakesPrompt:true,inputfun:()=>lines.shift()||"",read:f=>{if(!Sk.builtinFiles.files[f])throw"Không có thư viện "+f;return Sk.builtinFiles.files[f]}});
+Sk.execLimit=4000;await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,code,true));return out}
+async function judge(all){const C=St.lang=="cpp",i0=e,key=ck(),code=$("code").value,set=all?tests():[P[e][3]],o=[...$("tay").querySelectorAll("textarea")],rows=[];let pass=0;
+$("res").hidden=false;if(!C&&!window.Sk){$("res").textContent="Chưa tải được trình chạy Python. Kiểm tra mạng rồi tải lại trang.";return}
+$("try").disabled=$("go").disabled=true;$("res").textContent="Đang chấm...";
+for(const[i,v]of set.entries()){try{const w=String(P[i0][5](v)),out=C?o[i].value:await run(code,v),ok=out.trim()==w;pass+=ok;rows.push(`Test ${i+1}: ${ok?"đúng":"sai"}`+(all?"":"\nKết quả của em:\n"+out))}catch(x){rows.push(`Test ${i+1}: lỗi\n${x}`)}}
+$("try").disabled=$("go").disabled=false;if(key!=ck())return;
+if(all){const d=Math.round(pass/set.length*100)/10;rows.push("Điểm: "+d);St.diem[e]=max(d,St.diem[e]||0);save();const keep=o.map(x=>x.value);show();$("tay").querySelectorAll("textarea").forEach((x,i)=>x.value=keep[i])}
+$("res").hidden=false;$("res").textContent=rows.join("\n")}
+const go=i=>{e=i;$("gy").open=false;show()};
+$("ds").onclick=x=>{const b=x.target.closest("button");if(b)go(+b.dataset.i)};
+$("code").oninput=x=>{St.code[ck()]=x.target.value;save()};
+$("code").onkeydown=x=>{if(x.key=="Tab"&&!x.shiftKey){x.preventDefault();x.target.setRangeText("    ",x.target.selectionStart,x.target.selectionEnd,"end");x.target.oninput(x)}};
+$("py").onclick=()=>{St.lang="py";save();show()};$("cpp").onclick=()=>{St.lang="cpp";save();show()};
+$("try").onclick=()=>judge(false);$("go").onclick=()=>judge(true);$("next").onclick=()=>go((e+1)%30);
+show();
+</script></body></html>
